@@ -32,7 +32,7 @@ import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 import SpeedIcon from "@mui/icons-material/Speed";
 import TimeToLeaveIcon from "@mui/icons-material/TimeToLeave";
 
-export default function FilterSidebar({ handleClose }) {
+export default function FilterSidebar({ handleClose, facets }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const theme = useTheme();
@@ -714,24 +714,36 @@ export default function FilterSidebar({ handleClose }) {
         <AccordionDetails sx={{ px: 0, pt: 0 }}>
           <Box sx={{ mb: 2 }}>
             <FormGroup>
-              {fuelTypes.map((type) => (
-                <FormControlLabel
-                  key={type.name}
-                  control={
-                    <Checkbox
-                      checked={selectedFuelType.includes(type.name)}
-                      onChange={() => handleFuelTypeChange(type.name)}
-                      size="small"
-                    />
-                  }
-                  label={
-                    <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                      {type.icon}
-                      <Typography variant="body2">{type.name}</Typography>
-                    </Box>
-                  }
-                />
-              ))}
+              {fuelTypes.map((type) => {
+                const count = facets?.fuelType?.[type.name];
+                const isSelected = selectedFuelType.includes(type.name);
+                const isDisabled = count === 0 && !isSelected;
+                return (
+                  <FormControlLabel
+                    key={type.name}
+                    disabled={isDisabled}
+                    control={
+                      <Checkbox
+                        checked={isSelected}
+                        onChange={() => handleFuelTypeChange(type.name)}
+                        size="small"
+                        disabled={isDisabled}
+                      />
+                    }
+                    label={
+                      <Box
+                        sx={{ display: "flex", alignItems: "center", gap: 1 }}
+                      >
+                        {type.icon}
+                        <Typography variant="body2">
+                          {type.name}
+                          {count != null ? ` (${count})` : ""}
+                        </Typography>
+                      </Box>
+                    }
+                  />
+                );
+              })}
             </FormGroup>
           </Box>
         </AccordionDetails>
@@ -756,24 +768,36 @@ export default function FilterSidebar({ handleClose }) {
         <AccordionDetails sx={{ px: 0, pt: 0 }}>
           <Box sx={{ mb: 2 }}>
             <FormGroup>
-              {bodyTypes.map((type) => (
-                <FormControlLabel
-                  key={type.name}
-                  control={
-                    <Checkbox
-                      checked={selectedBodyType.includes(type.name)}
-                      onChange={() => handleBodyTypeChange(type.name)}
-                      size="small"
-                    />
-                  }
-                  label={
-                    <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                      {type.icon}
-                      <Typography variant="body2">{type.name}</Typography>
-                    </Box>
-                  }
-                />
-              ))}
+              {bodyTypes.map((type) => {
+                const count = facets?.type?.[type.name];
+                const isSelected = selectedBodyType.includes(type.name);
+                const isDisabled = count === 0 && !isSelected;
+                return (
+                  <FormControlLabel
+                    key={type.name}
+                    disabled={isDisabled}
+                    control={
+                      <Checkbox
+                        checked={isSelected}
+                        onChange={() => handleBodyTypeChange(type.name)}
+                        size="small"
+                        disabled={isDisabled}
+                      />
+                    }
+                    label={
+                      <Box
+                        sx={{ display: "flex", alignItems: "center", gap: 1 }}
+                      >
+                        {type.icon}
+                        <Typography variant="body2">
+                          {type.name}
+                          {count != null ? ` (${count})` : ""}
+                        </Typography>
+                      </Box>
+                    }
+                  />
+                );
+              })}
             </FormGroup>
           </Box>
         </AccordionDetails>

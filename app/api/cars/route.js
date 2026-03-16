@@ -1,6 +1,122 @@
 import { NextResponse } from "next/server";
 import carsData from "@/data/cars.json";
 
+const FUEL_TYPES = ["Petrol", "Diesel", "Electric", "Hybrid", "CNG"];
+const VEHICLE_TYPES = [
+  "Hatchback",
+  "Sedan",
+  "SUV",
+  "Luxury SUV",
+  "Electric",
+  "Hybrid",
+];
+
+function applySearchFilter(cars, search) {
+  if (!search) return cars;
+  const searchLower = search.toLowerCase();
+  return cars.filter(
+    (car) =>
+      car.make.toLowerCase().includes(searchLower) ||
+      car.model.toLowerCase().includes(searchLower) ||
+      (car.type && car.type.toLowerCase().includes(searchLower)) ||
+      (car.city && car.city.toLowerCase().includes(searchLower)) ||
+      (car.description && car.description.toLowerCase().includes(searchLower))
+  );
+}
+
+function applyCategoryFilter(cars, category) {
+  if (!category) return cars;
+  const categoryValues = category.split(",").map((c) => c.toLowerCase());
+  return cars.filter((car) =>
+    categoryValues.includes(car.category?.toLowerCase())
+  );
+}
+
+function applyMakeFilter(cars, make) {
+  if (!make) return cars;
+  const makeValues = make.split(",").map((m) => m.toLowerCase());
+  return cars.filter((car) =>
+    makeValues.some((m) => car.make.toLowerCase().includes(m))
+  );
+}
+
+function applyModelFilter(cars, model) {
+  if (!model) return cars;
+  const modelValues = model.split(",").map((m) => m.toLowerCase());
+  return cars.filter((car) =>
+    modelValues.some((m) => car.model.toLowerCase().includes(m))
+  );
+}
+
+function applyYearFilter(cars, { year, minYear, maxYear }) {
+  let result = cars;
+  if (year) {
+    result = result.filter((car) => car.year === parseInt(year));
+  }
+  if (minYear && maxYear) {
+    result = result.filter(
+      (car) => car.year >= parseInt(minYear) && car.year <= parseInt(maxYear)
+    );
+  } else if (minYear) {
+    result = result.filter((car) => car.year >= parseInt(minYear));
+  } else if (maxYear) {
+    result = result.filter((car) => car.year <= parseInt(maxYear));
+  }
+  return result;
+}
+
+function applyPriceFilter(cars, { minPrice, maxPrice }) {
+  let result = cars;
+  if (minPrice) {
+    result = result.filter((car) => car.price >= parseInt(minPrice));
+  }
+  if (maxPrice) {
+    result = result.filter((car) => car.price <= parseInt(maxPrice));
+  }
+  return result;
+}
+
+function applyTypeFilter(cars, type) {
+  if (!type) return cars;
+  const typeValues = type.split(",").map((t) => t.toLowerCase());
+  return cars.filter((car) =>
+    typeValues.some((t) => car.type.toLowerCase().includes(t))
+  );
+}
+
+function applyTransmissionFilter(cars, transmission) {
+  if (!transmission) return cars;
+  const transmissionValues = transmission
+    .split(",")
+    .map((t) => t.toLowerCase());
+  return cars.filter((car) =>
+    transmissionValues.some((t) =>
+      car.transmission.toLowerCase().includes(t)
+    )
+  );
+}
+
+function applyFuelTypeFilter(cars, fuelType) {
+  if (!fuelType) return cars;
+  const fuelTypeValues = fuelType.split(",").map((f) => f.toLowerCase());
+  return cars.filter((car) =>
+    fuelTypeValues.some((f) => car.fuelType.toLowerCase().includes(f))
+  );
+}
+
+function computeFacetCounts(cars, field, knownValues) {
+  const counts = {};
+  knownValues.forEach((v) => {
+    counts[v] = 0;
+  });
+  cars.forEach((car) => {
+    if (car[field] && counts.hasOwnProperty(car[field])) {
+      counts[car[field]]++;
+    }
+  });
+  return counts;
+}
+
 export async function GET(request) {
   try {
     const { searchParams } = new URL(request.url);
@@ -21,105 +137,29 @@ export async function GET(request) {
     const search = searchParams.get("search");
     const category = searchParams.get("category");
 
-    let filteredCars = [...carsData.cars];
+    // Apply all base filters (everything except fuelType and type)
+    let baseFiltered = applySearchFilter([...carsData.cars], search);
+    baseFiltered = applyCategoryFilter(baseFiltered, category);
+    baseFiltered = applyMakeFilter(baseFiltered, make);
+    baseFiltered = applyModelFilter(baseFiltered, model);
+    baseFiltered = applyYearFilter(baseFiltered, { year, minYear, maxYear });
+    baseFiltered = applyPriceFilter(baseFiltered, { minPrice, maxPrice });
+    baseFiltered = applyTransmissionFilter(baseFiltered, transmission);
 
-    // Apply search
-    if (search) {
-      const searchLower = search.toLowerCase();
-      filteredCars = filteredCars.filter(
-        (car) =>
-          car.make.toLowerCase().includes(searchLower) ||
-          car.model.toLowerCase().includes(searchLower) ||
-          (car.type && car.type.toLowerCase().includes(searchLower)) ||
-          (car.city && car.city.toLowerCase().includes(searchLower)) ||
-          (car.description &&
-            car.description.toLowerCase().includes(searchLower))
-      );
-    }
+    // Compute facets: each excludes its own filter but includes the other
+    const forFuelFacets = applyTypeFilter(baseFiltered, type);
+    const fuelTypeFacets = computeFacetCounts(
+      forFuelFacets,
+      "fuelType",
+      FUEL_TYPES
+    );
 
-    // Apply category filter (new or used)
-    if (category) {
-      // Handle comma-separated values
-      const categoryValues = category.split(",").map((c) => c.toLowerCase());
-      filteredCars = filteredCars.filter((car) =>
-        categoryValues.includes(car.category?.toLowerCase())
-      );
-    }
+    const forTypeFacets = applyFuelTypeFilter(baseFiltered, fuelType);
+    const typeFacets = computeFacetCounts(forTypeFacets, "type", VEHICLE_TYPES);
 
-    // Apply filters
-    if (make) {
-      // Handle comma-separated values
-      const makeValues = make.split(",").map((m) => m.toLowerCase());
-      filteredCars = filteredCars.filter((car) =>
-        makeValues.some((m) => car.make.toLowerCase().includes(m))
-      );
-    }
-
-    if (model) {
-      // Handle comma-separated values
-      const modelValues = model.split(",").map((m) => m.toLowerCase());
-      filteredCars = filteredCars.filter((car) =>
-        modelValues.some((m) => car.model.toLowerCase().includes(m))
-      );
-    }
-
-    if (year) {
-      filteredCars = filteredCars.filter((car) => car.year === parseInt(year));
-    }
-
-    if (minYear && maxYear) {
-      filteredCars = filteredCars.filter(
-        (car) => car.year >= parseInt(minYear) && car.year <= parseInt(maxYear)
-      );
-    } else if (minYear) {
-      filteredCars = filteredCars.filter(
-        (car) => car.year >= parseInt(minYear)
-      );
-    } else if (maxYear) {
-      filteredCars = filteredCars.filter(
-        (car) => car.year <= parseInt(maxYear)
-      );
-    }
-
-    if (minPrice) {
-      filteredCars = filteredCars.filter(
-        (car) => car.price >= parseInt(minPrice)
-      );
-    }
-
-    if (maxPrice) {
-      filteredCars = filteredCars.filter(
-        (car) => car.price <= parseInt(maxPrice)
-      );
-    }
-
-    if (type) {
-      // Handle comma-separated values
-      const typeValues = type.split(",").map((t) => t.toLowerCase());
-      filteredCars = filteredCars.filter((car) =>
-        typeValues.some((t) => car.type.toLowerCase().includes(t))
-      );
-    }
-
-    if (transmission) {
-      // Handle comma-separated values
-      const transmissionValues = transmission
-        .split(",")
-        .map((t) => t.toLowerCase());
-      filteredCars = filteredCars.filter((car) =>
-        transmissionValues.some((t) =>
-          car.transmission.toLowerCase().includes(t)
-        )
-      );
-    }
-
-    if (fuelType) {
-      // Handle comma-separated values
-      const fuelTypeValues = fuelType.split(",").map((f) => f.toLowerCase());
-      filteredCars = filteredCars.filter((car) =>
-        fuelTypeValues.some((f) => car.fuelType.toLowerCase().includes(f))
-      );
-    }
+    // Apply both filters for main results
+    let filteredCars = applyTypeFilter(baseFiltered, type);
+    filteredCars = applyFuelTypeFilter(filteredCars, fuelType);
 
     // Apply sorting
     if (sortBy) {
@@ -152,6 +192,10 @@ export async function GET(request) {
       totalResults: filteredCars.length,
       page,
       totalPages: Math.ceil(filteredCars.length / limit),
+      facets: {
+        fuelType: fuelTypeFacets,
+        type: typeFacets,
+      },
     });
   } catch (error) {
     console.error("Error in cars API:", error);

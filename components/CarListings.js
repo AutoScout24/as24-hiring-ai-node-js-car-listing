@@ -35,6 +35,7 @@ export default function CarListings({ searchParams }) {
   const [totalPages, setTotalPages] = useState(1);
   const [totalResults, setTotalResults] = useState(0);
   const [sortBy, setSortBy] = useState("relevance");
+  const [facets, setFacets] = useState(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const ITEMS_PER_PAGE = 12;
 
@@ -92,6 +93,7 @@ export default function CarListings({ searchParams }) {
         setCars(data.cars);
         setTotalPages(data.totalPages);
         setTotalResults(data.totalResults || data.cars.length);
+        setFacets(data.facets || null);
         setError(null);
       } catch (err) {
         setError(err.message);
@@ -178,7 +180,7 @@ export default function CarListings({ searchParams }) {
               overflow: "hidden",
             }}
           >
-            <FilterSidebar />
+            <FilterSidebar facets={facets} />
           </Box>
         </Grid>
 
@@ -346,7 +348,7 @@ export default function CarListings({ searchParams }) {
         }}
       >
         <Box sx={{ p: 2, maxHeight: "100vh", overflowY: "auto" }}>
-          <FilterSidebar handleClose={toggleDrawer} />
+          <FilterSidebar handleClose={toggleDrawer} facets={facets} />
         </Box>
       </Drawer>
     </Box>
