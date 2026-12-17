@@ -28,7 +28,7 @@ import Link from "next/link";
 import MenuIcon from "@mui/icons-material/Menu";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
-import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
+import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
 import LanguageIcon from "@mui/icons-material/Language";
 
 export default function Header() {
@@ -116,7 +116,7 @@ export default function Header() {
                   alt="Suzuki"
                   fill
                   style={{ objectFit: "contain" }}
-                  priority
+                  preload
                 />
               </Box>
               <Typography
@@ -166,6 +166,7 @@ export default function Header() {
               }}
               endIcon={<KeyboardArrowDownIcon />}
               onClick={handleCarMenuOpen}
+              id="car-types-button"
             >
               Car Types
             </Button>
@@ -173,8 +174,8 @@ export default function Header() {
               anchorEl={carMenuAnchor}
               open={Boolean(carMenuAnchor)}
               onClose={handleCarMenuClose}
-              MenuListProps={{
-                "aria-labelledby": "car-types-button",
+              slotProps={{
+                list: { "aria-labelledby": "car-types-button" },
               }}
             >
               {carTypes.map((type) => (
@@ -202,7 +203,7 @@ export default function Header() {
             {/* Login/Profile Button */}
             <Button
               variant="outlined"
-              startIcon={<PersonOutlineIcon />}
+              startIcon={<PersonOutlinedIcon />}
               sx={{
                 ml: { xs: 0, md: 2 },
                 display: { xs: "none", md: "flex" },
@@ -260,7 +261,7 @@ export default function Header() {
               mb: 2,
             }}
           >
-            <Typography variant="h6" component="div" fontWeight="bold">
+            <Typography variant="h6" component="div" sx={{ fontWeight: "bold" }}>
               Menu
             </Typography>
             <IconButton onClick={handleDrawerToggle}>&times;</IconButton>
@@ -270,7 +271,7 @@ export default function Header() {
           <Button
             variant="outlined"
             fullWidth
-            startIcon={<PersonOutlineIcon />}
+            startIcon={<PersonOutlinedIcon />}
             sx={{ mb: 2, borderRadius: 2 }}
             onClick={() => {
               router.push("/login");
@@ -310,7 +311,13 @@ export default function Header() {
 
           <Divider sx={{ my: 2 }} />
 
-          <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 1 }}>
+          <Typography
+            variant="subtitle2"
+            sx={{
+              color: "text.secondary",
+              mb: 1,
+            }}
+          >
             Car Types
           </Typography>
           <List>

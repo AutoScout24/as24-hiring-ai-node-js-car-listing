@@ -35,7 +35,7 @@ export default function Footer() {
     >
       <Container maxWidth="lg">
         <Grid container spacing={4}>
-          <Grid item xs={12} md={4}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <Box sx={{ mb: 3 }}>
               <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
                 <Box
@@ -62,12 +62,12 @@ export default function Footer() {
                 </Typography>
               </Box>
 
-              <Typography variant="body2" paragraph sx={{ mb: 3 }}>
+              <Typography variant="body2" sx={{ mb: 3 }}>
                 Suzuki is India's leading automobile company that helps users
                 buy cars that are right for them.
               </Typography>
 
-              <Typography variant="subtitle2" gutterBottom fontWeight="bold">
+              <Typography variant="subtitle2" gutterBottom sx={{ fontWeight: "bold" }}>
                 Connect with Us
               </Typography>
               <Box sx={{ display: "flex", gap: 1 }}>

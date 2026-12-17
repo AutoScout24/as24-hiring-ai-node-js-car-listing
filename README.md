@@ -19,9 +19,9 @@ A modern, responsive car listing application built with Next.js, React, Material
 
 ## Tech Stack
 
-- **Framework**: Next.js 15.3+
+- **Framework**: Next.js 16.5+
 - **UI Library**: React 19+
-- **Styling**: Material UI 7.1+
+- **Styling**: Material UI 9.6+
 - **State Management**: React Hooks
 - **Routing**: Next.js App Router
 - **API**: Next.js API Routes
@@ -30,7 +30,7 @@ A modern, responsive car listing application built with Next.js, React, Material
 
 ### Prerequisites
 
-- Node.js 18.17.0 or higher
+- Node.js 22.13 or higher from a supported LTS release
 - npm or yarn
 
 ### Installation

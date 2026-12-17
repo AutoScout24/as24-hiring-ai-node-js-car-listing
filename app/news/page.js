@@ -6,7 +6,7 @@ import {
   Paper,
   Divider,
 } from "@mui/material";
-import Link from "next/link";
+import NextLink from "@/components/NextLink";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 
 export const metadata = {
@@ -46,8 +46,12 @@ export default function NewsPage() {
         <Typography
           variant="h5"
           component="h2"
-          color="text.secondary"
-          sx={{ mb: 4, maxWidth: 700, mx: "auto" }}
+          sx={{
+            color: "text.secondary",
+            mb: 4,
+            maxWidth: 700,
+            mx: "auto",
+          }}
         >
           We're working on bringing you the latest automotive news and expert
           reviews
@@ -62,7 +66,7 @@ export default function NewsPage() {
         </Typography>
 
         <Button
-          component={Link}
+          component={NextLink}
           href="/"
           variant="contained"
           size="large"

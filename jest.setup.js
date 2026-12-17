@@ -3,7 +3,7 @@ import "@testing-library/jest-dom";
 // Mock the next/image component
 jest.mock("next/image", () => ({
   __esModule: true,
-  default: ({ priority, fill, ...props }) => {
+  default: ({ preload, fill, ...props }) => {
     return <img {...props} />;
   },
 }));

@@ -7,7 +7,7 @@ import {
   Divider,
   Grid,
 } from "@mui/material";
-import Link from "next/link";
+import NextLink from "@/components/NextLink";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import VideocamIcon from "@mui/icons-material/Videocam";
 
@@ -63,8 +63,12 @@ export default function VideosPage() {
         <Typography
           variant="h5"
           component="h2"
-          color="text.secondary"
-          sx={{ mb: 4, maxWidth: 700, mx: "auto" }}
+          sx={{
+            color: "text.secondary",
+            mb: 4,
+            maxWidth: 700,
+            mx: "auto",
+          }}
         >
           We're creating high-quality video reviews and test drives
         </Typography>
@@ -74,37 +78,41 @@ export default function VideosPage() {
         <Grid
           container
           spacing={3}
-          justifyContent="center"
-          sx={{ mb: 4, maxWidth: 900, mx: "auto" }}
+          sx={{
+            justifyContent: "center",
+            mb: 4,
+            maxWidth: 900,
+            mx: "auto",
+          }}
         >
-          <Grid item xs={12} md={4}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <Box sx={{ p: 2, textAlign: "center" }}>
               <Typography variant="h6" gutterBottom>
                 In-Depth Reviews
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: "text.secondary" }}>
                 Detailed reviews of the latest car models covering performance,
                 features, and value
               </Typography>
             </Box>
           </Grid>
-          <Grid item xs={12} md={4}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <Box sx={{ p: 2, textAlign: "center" }}>
               <Typography variant="h6" gutterBottom>
                 Test Drives
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: "text.secondary" }}>
                 Real-world test drives with expert commentary on handling,
                 comfort, and drivability
               </Typography>
             </Box>
           </Grid>
-          <Grid item xs={12} md={4}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <Box sx={{ p: 2, textAlign: "center" }}>
               <Typography variant="h6" gutterBottom>
                 Comparison Videos
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: "text.secondary" }}>
                 Side-by-side comparisons of similar models to help you choose
                 the right car
               </Typography>
@@ -113,7 +121,7 @@ export default function VideosPage() {
         </Grid>
 
         <Button
-          component={Link}
+          component={NextLink}
           href="/"
           variant="contained"
           size="large"

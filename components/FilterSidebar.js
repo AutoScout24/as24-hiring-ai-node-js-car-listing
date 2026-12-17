@@ -356,7 +356,7 @@ export default function FilterSidebar({ handleClose }) {
           mb: 2,
         }}
       >
-        <Typography variant="h6" fontWeight="bold">
+        <Typography variant="h6" sx={{ fontWeight: "bold" }}>
           Filters
           {activeFilters > 0 && (
             <Chip
@@ -385,7 +385,7 @@ export default function FilterSidebar({ handleClose }) {
           expandIcon={<ExpandMoreIcon />}
           sx={{ px: 0, minHeight: 48 }}
         >
-          <Typography variant="subtitle1" fontWeight="medium">
+          <Typography variant="subtitle1" sx={{ fontWeight: "medium" }}>
             Category
           </Typography>
           {selectedCategory.length > 0 && (
@@ -438,7 +438,7 @@ export default function FilterSidebar({ handleClose }) {
           expandIcon={<ExpandMoreIcon />}
           sx={{ px: 0, minHeight: 48 }}
         >
-          <Typography variant="subtitle1" fontWeight="medium">
+          <Typography variant="subtitle1" sx={{ fontWeight: "medium" }}>
             Price Range
           </Typography>
           {(priceRange[0] > 0 || priceRange[1] < 50) && (
@@ -462,10 +462,10 @@ export default function FilterSidebar({ handleClose }) {
                 mb: 1,
               }}
             >
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: "text.secondary" }}>
                 ₹{priceRange[0]} Lakh
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: "text.secondary" }}>
                 ₹{priceRange[1]} Lakh+
               </Typography>
             </Box>
@@ -548,7 +548,7 @@ export default function FilterSidebar({ handleClose }) {
           expandIcon={<ExpandMoreIcon />}
           sx={{ px: 0, minHeight: 48 }}
         >
-          <Typography variant="subtitle1" fontWeight="medium">
+          <Typography variant="subtitle1" sx={{ fontWeight: "medium" }}>
             Year
           </Typography>
           {(yearRange[0] > 2002 || yearRange[1] < 2025) && (
@@ -572,10 +572,10 @@ export default function FilterSidebar({ handleClose }) {
                 mb: 1,
               }}
             >
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: "text.secondary" }}>
                 {yearRange[0]}
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: "text.secondary" }}>
                 {yearRange[1]}
               </Typography>
             </Box>
@@ -603,7 +603,7 @@ export default function FilterSidebar({ handleClose }) {
           expandIcon={<ExpandMoreIcon />}
           sx={{ px: 0, minHeight: 48 }}
         >
-          <Typography variant="subtitle1" fontWeight="medium">
+          <Typography variant="subtitle1" sx={{ fontWeight: "medium" }}>
             Brand
           </Typography>
         </AccordionSummary>
@@ -616,12 +616,14 @@ export default function FilterSidebar({ handleClose }) {
             value={brandSearch}
             onChange={(e) => setBrandSearch(e.target.value)}
             sx={{ mb: 2 }}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchIcon fontSize="small" />
-                </InputAdornment>
-              ),
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <SearchIcon fontSize="small" />
+                  </InputAdornment>
+                ),
+              },
             }}
           />
 
@@ -657,7 +659,7 @@ export default function FilterSidebar({ handleClose }) {
           expandIcon={<ExpandMoreIcon />}
           sx={{ px: 0, minHeight: 48 }}
         >
-          <Typography variant="subtitle1" fontWeight="medium">
+          <Typography variant="subtitle1" sx={{ fontWeight: "medium" }}>
             Kilometers Driven
           </Typography>
         </AccordionSummary>
@@ -670,10 +672,10 @@ export default function FilterSidebar({ handleClose }) {
                 mb: 1,
               }}
             >
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: "text.secondary" }}>
                 {kilometers[0]}
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: "text.secondary" }}>
                 {kilometers[1]}
               </Typography>
             </Box>
@@ -707,7 +709,7 @@ export default function FilterSidebar({ handleClose }) {
           expandIcon={<ExpandMoreIcon />}
           sx={{ px: 0, minHeight: 48 }}
         >
-          <Typography variant="subtitle1" fontWeight="medium">
+          <Typography variant="subtitle1" sx={{ fontWeight: "medium" }}>
             Fuel Type
           </Typography>
         </AccordionSummary>
@@ -749,7 +751,7 @@ export default function FilterSidebar({ handleClose }) {
           expandIcon={<ExpandMoreIcon />}
           sx={{ px: 0, minHeight: 48 }}
         >
-          <Typography variant="subtitle1" fontWeight="medium">
+          <Typography variant="subtitle1" sx={{ fontWeight: "medium" }}>
             Vehicle Type
           </Typography>
         </AccordionSummary>
@@ -791,7 +793,7 @@ export default function FilterSidebar({ handleClose }) {
           expandIcon={<ExpandMoreIcon />}
           sx={{ px: 0, minHeight: 48 }}
         >
-          <Typography variant="subtitle1" fontWeight="medium">
+          <Typography variant="subtitle1" sx={{ fontWeight: "medium" }}>
             Transmission
           </Typography>
         </AccordionSummary>

@@ -150,10 +150,9 @@ export default function CarListings({ searchParams }) {
 
   return (
     <Box sx={{ position: "relative" }}>
-      <Grid container spacing={2} alignItems="flex-start" wrap="nowrap">
+      <Grid container spacing={2} wrap="nowrap" sx={{ alignItems: "flex-start" }}>
         {/* Filter Sidebar for Desktop */}
         <Grid
-          item
           sx={{
             display: { xs: "none", md: "block" },
             width: 280,
@@ -182,10 +181,7 @@ export default function CarListings({ searchParams }) {
           </Box>
         </Grid>
 
-        <Grid
-          item
-          sx={{ flexGrow: 1, flexShrink: 1, width: "calc(100% - 300px)" }}
-        >
+        <Grid sx={{ flexGrow: 1, flexShrink: 1, width: "calc(100% - 300px)" }}>
           {/* Mobile Filter Button */}
           <Box sx={{ display: { xs: "flex", md: "none" }, mb: 2, gap: 2 }}>
             <Button
@@ -219,14 +215,17 @@ export default function CarListings({ searchParams }) {
                 gap: 1,
               }}
             >
-              <Typography variant="h6" component="h2" fontWeight="bold">
+              <Typography variant="h6" component="h2" sx={{ fontWeight: "bold" }}>
                 {loading ? "Searching..." : `${totalResults} Cars Found`}
                 {!loading && (
                   <Typography
                     component="span"
                     variant="body2"
-                    color="text.secondary"
-                    sx={{ ml: 1, display: { xs: "none", sm: "inline" } }}
+                    sx={{
+                      color: "text.secondary",
+                      ml: 1,
+                      display: { xs: "none", sm: "inline" },
+                    }}
                   >
                     Showing{" "}
                     {currentPage === 1
@@ -268,7 +267,13 @@ export default function CarListings({ searchParams }) {
           </Paper>
 
           {loading ? (
-            <Box display="flex" justifyContent="center" my={6}>
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "center",
+                my: 6,
+              }}
+            >
               <CircularProgress size={60} thickness={4} />
             </Box>
           ) : (
@@ -276,10 +281,6 @@ export default function CarListings({ searchParams }) {
               <Grid container spacing={3}>
                 {cars.map((car) => (
                   <Grid
-                    item
-                    xs={12}
-                    sm={6}
-                    lg={4}
                     key={car.id}
                     sx={{
                       display: "flex",
@@ -288,6 +289,7 @@ export default function CarListings({ searchParams }) {
                         maxWidth: "100%",
                       },
                     }}
+                    size={{ xs: 12, sm: 6, lg: 4 }}
                   >
                     <CarCard car={car} />
                   </Grid>
@@ -338,10 +340,12 @@ export default function CarListings({ searchParams }) {
         anchor="left"
         open={drawerOpen}
         onClose={toggleDrawer}
-        PaperProps={{
-          sx: {
-            width: { xs: "85%", sm: 350 },
-            maxWidth: "100%",
+        slotProps={{
+          paper: {
+            sx: {
+              width: { xs: "85%", sm: 350 },
+              maxWidth: "100%",
+            },
           },
         }}
       >

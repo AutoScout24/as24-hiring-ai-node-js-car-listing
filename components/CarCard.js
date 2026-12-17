@@ -16,13 +16,11 @@ import {
   Stack,
   Divider,
 } from "@mui/material";
-import {
-  Favorite,
-  FavoriteBorder,
-  LocalGasStation,
-  Speed,
-  Settings,
-} from "@mui/icons-material";
+import Favorite from "@mui/icons-material/Favorite";
+import FavoriteBorder from "@mui/icons-material/FavoriteBorder";
+import LocalGasStation from "@mui/icons-material/LocalGasStation";
+import Speed from "@mui/icons-material/Speed";
+import Settings from "@mui/icons-material/Settings";
 import { useRouter } from "next/navigation";
 
 const formatIndianPrice = (price) => {

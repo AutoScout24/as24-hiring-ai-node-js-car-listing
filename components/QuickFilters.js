@@ -76,7 +76,13 @@ export default function QuickFilters() {
             }}
           >
             <Box sx={{ color: "primary.main" }}>{filter.icon}</Box>
-            <Typography variant="body2" fontWeight="medium" sx={{ mt: 1 }}>
+            <Typography
+              variant="body2"
+              sx={{
+                fontWeight: "medium",
+                mt: 1,
+              }}
+            >
               {filter.name}
             </Typography>
           </Card>

@@ -111,7 +111,7 @@ export default function CarDetails({ id }) {
         <Typography variant="h5" color="error" gutterBottom>
           {error}
         </Typography>
-        <Typography color="text.secondary" paragraph>
+        <Typography sx={{ color: "text.secondary", mb: 2 }}>
           We couldn't load the car details. Please try again later.
         </Typography>
         <Button
@@ -176,7 +176,7 @@ export default function CarDetails({ id }) {
           }}
         >
           <Grid container>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Box
                 sx={{
                   position: "relative",
@@ -199,16 +199,18 @@ export default function CarDetails({ id }) {
               </Box>
             </Grid>
 
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Box sx={{ p: { xs: 2, sm: 4 } }}>
                 <Grid container spacing={4}>
-                  <Grid item xs={12} md={8}>
+                  <Grid size={{ xs: 12, md: 8 }}>
                     <Box>
                       <Typography
                         variant="h4"
                         component="h1"
-                        fontWeight="bold"
                         gutterBottom
+                        sx={{
+                          fontWeight: "bold",
+                        }}
                       >
                         {car.year} {car.make} {car.model}
                       </Typography>
@@ -248,7 +250,9 @@ export default function CarDetails({ id }) {
                         <Typography
                           variant="h3"
                           color="primary"
-                          fontWeight="bold"
+                          sx={{
+                            fontWeight: "bold",
+                          }}
                         >
                           {formatIndianPrice(car.price)}
                         </Typography>
@@ -256,11 +260,10 @@ export default function CarDetails({ id }) {
 
                       <Divider sx={{ mb: 3 }} />
 
-                      <Typography variant="h6" gutterBottom fontWeight="bold">
+                      <Typography variant="h6" gutterBottom sx={{ fontWeight: "bold" }}>
                         Description
                       </Typography>
                       <Typography
-                        paragraph
                         sx={{
                           mb: 3,
                           lineHeight: 1.7,
@@ -275,7 +278,7 @@ export default function CarDetails({ id }) {
 
                       {/* Quick Specs Section - Similar to CardDekho */}
                       <Grid container spacing={2} sx={{ mb: 4 }}>
-                        <Grid item xs={3}>
+                        <Grid size={3}>
                           <Card
                             sx={{
                               height: "100%",
@@ -291,18 +294,20 @@ export default function CarDetails({ id }) {
                               />
                               <Typography
                                 variant="subtitle2"
-                                color="text.secondary"
+                                sx={{
+                                  color: "text.secondary",
+                                }}
                               >
                                 Year
                               </Typography>
-                              <Typography variant="body1" fontWeight="bold">
+                              <Typography variant="body1" sx={{ fontWeight: "bold" }}>
                                 {car.year}
                               </Typography>
                             </CardContent>
                           </Card>
                         </Grid>
 
-                        <Grid item xs={3}>
+                        <Grid size={3}>
                           <Card
                             sx={{
                               height: "100%",
@@ -318,18 +323,20 @@ export default function CarDetails({ id }) {
                               />
                               <Typography
                                 variant="subtitle2"
-                                color="text.secondary"
+                                sx={{
+                                  color: "text.secondary",
+                                }}
                               >
                                 Mileage
                               </Typography>
-                              <Typography variant="body1" fontWeight="bold">
+                              <Typography variant="body1" sx={{ fontWeight: "bold" }}>
                                 {formatNumber(car.mileage)} km
                               </Typography>
                             </CardContent>
                           </Card>
                         </Grid>
 
-                        <Grid item xs={3}>
+                        <Grid size={3}>
                           <Card
                             sx={{
                               height: "100%",
@@ -345,18 +352,20 @@ export default function CarDetails({ id }) {
                               />
                               <Typography
                                 variant="subtitle2"
-                                color="text.secondary"
+                                sx={{
+                                  color: "text.secondary",
+                                }}
                               >
                                 Fuel Type
                               </Typography>
-                              <Typography variant="body1" fontWeight="bold">
+                              <Typography variant="body1" sx={{ fontWeight: "bold" }}>
                                 {specifications.fuelType || "Petrol"}
                               </Typography>
                             </CardContent>
                           </Card>
                         </Grid>
 
-                        <Grid item xs={3}>
+                        <Grid size={3}>
                           <Card
                             sx={{
                               height: "100%",
@@ -372,11 +381,13 @@ export default function CarDetails({ id }) {
                               />
                               <Typography
                                 variant="subtitle2"
-                                color="text.secondary"
+                                sx={{
+                                  color: "text.secondary",
+                                }}
                               >
                                 Transmission
                               </Typography>
-                              <Typography variant="body1" fontWeight="bold">
+                              <Typography variant="body1" sx={{ fontWeight: "bold" }}>
                                 {car.transmission}
                               </Typography>
                             </CardContent>
@@ -388,69 +399,71 @@ export default function CarDetails({ id }) {
                     </Box>
                   </Grid>
 
-                  <Grid item xs={12} md={4}>
+                  <Grid size={{ xs: 12, md: 4 }}>
                     {/* Specifications Panel */}
                     <Card sx={{ mb: 3, borderRadius: 2, boxShadow: 3 }}>
                       <CardContent>
                         <Typography
                           variant="h6"
-                          fontWeight="bold"
-                          sx={{ mb: 2 }}
+                          sx={{
+                            fontWeight: "bold",
+                            mb: 2,
+                          }}
                         >
                           Specifications
                         </Typography>
                         <Box sx={{ mb: 1 }}>
-                          <Typography variant="body2" color="text.secondary">
+                          <Typography variant="body2" sx={{ color: "text.secondary" }}>
                             Engine
                           </Typography>
-                          <Typography variant="body1" fontWeight="medium">
+                          <Typography variant="body1" sx={{ fontWeight: "medium" }}>
                             {specifications.engine || "2.5L 4-Cylinder Hybrid"}
                           </Typography>
                         </Box>
                         <Divider sx={{ my: 1 }} />
                         <Box sx={{ mb: 1 }}>
-                          <Typography variant="body2" color="text.secondary">
+                          <Typography variant="body2" sx={{ color: "text.secondary" }}>
                             Horsepower
                           </Typography>
-                          <Typography variant="body1" fontWeight="medium">
+                          <Typography variant="body1" sx={{ fontWeight: "medium" }}>
                             {specifications.horsepower || "208 hp"}
                           </Typography>
                         </Box>
                         <Divider sx={{ my: 1 }} />
                         <Box sx={{ mb: 1 }}>
-                          <Typography variant="body2" color="text.secondary">
+                          <Typography variant="body2" sx={{ color: "text.secondary" }}>
                             Torque
                           </Typography>
-                          <Typography variant="body1" fontWeight="medium">
+                          <Typography variant="body1" sx={{ fontWeight: "medium" }}>
                             {specifications.torque || "163 lb-ft"}
                           </Typography>
                         </Box>
                         <Divider sx={{ my: 1 }} />
                         <Box sx={{ mb: 1 }}>
-                          <Typography variant="body2" color="text.secondary">
+                          <Typography variant="body2" sx={{ color: "text.secondary" }}>
                             Fuel Economy
                           </Typography>
-                          <Typography variant="body1" fontWeight="medium">
+                          <Typography variant="body1" sx={{ fontWeight: "medium" }}>
                             {specifications.fuelEconomy ||
                               "51 city / 53 highway"}
                           </Typography>
                         </Box>
                         <Divider sx={{ my: 1 }} />
                         <Box sx={{ mb: 1 }}>
-                          <Typography variant="body2" color="text.secondary">
+                          <Typography variant="body2" sx={{ color: "text.secondary" }}>
                             Dimensions
                           </Typography>
-                          <Typography variant="body1" fontWeight="medium">
+                          <Typography variant="body1" sx={{ fontWeight: "medium" }}>
                             {specifications.dimensions ||
                               "192.1″ L x 72.4″ W x 56.9″ H"}
                           </Typography>
                         </Box>
                         <Divider sx={{ my: 1 }} />
                         <Box sx={{ mb: 1 }}>
-                          <Typography variant="body2" color="text.secondary">
+                          <Typography variant="body2" sx={{ color: "text.secondary" }}>
                             Weight
                           </Typography>
-                          <Typography variant="body1" fontWeight="medium">
+                          <Typography variant="body1" sx={{ fontWeight: "medium" }}>
                             {specifications.weight || "3,472 lbs"}
                           </Typography>
                         </Box>
@@ -462,8 +475,10 @@ export default function CarDetails({ id }) {
                       <CardContent>
                         <Typography
                           variant="h6"
-                          fontWeight="bold"
-                          sx={{ mb: 2 }}
+                          sx={{
+                            fontWeight: "bold",
+                            mb: 2,
+                          }}
                         >
                           Features
                         </Typography>
@@ -502,12 +517,14 @@ export default function CarDetails({ id }) {
                       <CardContent>
                         <Typography
                           variant="h6"
-                          fontWeight="bold"
-                          sx={{ mb: 2 }}
+                          sx={{
+                            fontWeight: "bold",
+                            mb: 2,
+                          }}
                         >
                           Interested?
                         </Typography>
-                        <Typography variant="body2" paragraph>
+                        <Typography variant="body2" sx={{ mb: 2 }}>
                           Contact us today to schedule a test drive or request
                           more information about this vehicle.
                         </Typography>

@@ -83,7 +83,7 @@ export default function CarImageCarousel({
               height={150}
               style={{ marginBottom: 16 }}
             />
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" sx={{ color: "text.secondary" }}>
               {make} {model} image not available
             </Typography>
           </Box>
@@ -95,7 +95,7 @@ export default function CarImageCarousel({
             style={{
               objectFit: "contain",
             }}
-            priority={currentIndex === 0}
+            preload={currentIndex === 0}
             onError={handleImageError}
             sizes="(max-width: 600px) 100vw, (max-width: 960px) 75vw, 60vw"
           />

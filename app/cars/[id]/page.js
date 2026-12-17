@@ -4,7 +4,8 @@ import CarDetails from "@/components/CarDetails";
 import carsData from "@/data/cars.json";
 
 export async function generateMetadata({ params }) {
-  const car = carsData.cars.find((car) => car.id === parseInt(params.id));
+  const { id } = await params;
+  const car = carsData.cars.find((car) => car.id === parseInt(id));
 
   if (!car) {
     return {
@@ -24,7 +25,9 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function CarPage({ params }) {
+export default async function CarPage({ params }) {
+  const { id } = await params;
+
   return (
     <Container
       maxWidth="lg"
@@ -46,13 +49,13 @@ export default function CarPage({ params }) {
             }}
           >
             <CircularProgress size={60} thickness={4} sx={{ mb: 2 }} />
-            <Typography variant="body1" color="text.secondary">
+            <Typography variant="body1" sx={{ color: "text.secondary" }}>
               Loading car details...
             </Typography>
           </Box>
         }
       >
-        <CarDetails id={params.id} />
+        <CarDetails id={id} />
       </Suspense>
     </Container>
   );
